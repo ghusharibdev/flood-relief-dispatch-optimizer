@@ -3,29 +3,30 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22.12.0" },
+  "engines": { "node": "^26.13.1" },
+  "packageManager": "npm@12.2.3",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "prepare:lahore": "node --experimental-strip-types scripts/prepare-lahore.mjs",
+    "prepare:lahore": "node scripts/prepare-lahore.mjs",
     "test": "vitest run",
     "test:watch": "vitest"
   },
   "dependencies": {
-    "@fontsource-variable/geist": "^5.2.6",
-    "lucide-react": "^0.577.0",
-    "maplibre-gl": "^5.21.0",
-    "react": "^19.2.4",
-    "react-dom": "^19.2.4"
+    "@fontsource-variable/geist": "^5.3.0",
+    "lucide-react": "^1.83.0",
+    "maplibre-gl": "^6.20.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@types/geojson": "^7946.0.16",
-    "@types/react": "^19.2.14",
-    "@types/react-dom": "^19.2.3",
-    "@vitejs/plugin-react": "^5.1.4",
-    "typescript": "~5.9.3",
-    "vite": "^7.3.1",
-    "vitest": "^4.0.18"
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "typescript": "~7.0.2",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
   }
 }

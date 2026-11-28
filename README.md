@@ -6,7 +6,7 @@ The Lahore District Disaster Management Plan identifies urban flooding as a dist
 
 ## Run locally
 
-Use Node.js 22.12 or newer and npm.
+Use Node.js 26 LTS (26.13.1 or newer in the 26.x line) and npm 12.2.3. The repository pins the tested Node.js version in `.nvmrc`.
 
 ```sh
 npm install
@@ -131,10 +131,10 @@ Submission verification was retried on 2026-11-28. The results below distinguish
 | Check | Result in this workspace |
 | --- | --- |
 | Dispatch, persistence, manual assignment, CSV, OSM conversion, map data, and replan summary | All 26 Vitest cases passed. Coverage includes both bundled demos, removal of closed geometry from the revised route, placement and removal of the closure marker, and the signed replan summary. |
-| Domain TypeScript | Rerun passed using a locally available TypeScript installation. |
+| TypeScript | The project type check passed under TypeScript 7.0.2. |
 | Driver-sheet content | Earlier markup check passed for stop order, kit counts, and source credit. Browser print preview is pending. |
-| Vitest, production build, and preview | Passed using `--configLoader native` for each command in this workspace. The default loader hit a Windows sandbox directory-access error. The preview page and built assets returned HTTP 200. |
-| Production browser verification | The browser access host was unavailable. MapLibre rendering, desktop and mobile layouts, keyboard selection, print preview, and the fresh-session judge flow remain unverified in this session. |
+| Vitest, production build, and preview | Passed with Node.js 26.13.1 LTS and npm 12.2.3 using the standard scripts. The preview returned HTTP 200 for the page, application bundle, and MapLibre worker. |
+| Production browser verification | The desktop Lahore flow passed in the production preview. Verified road rendering, keyboard selection and closure, the visible closure marker, and the revised routes. Mobile layout and print preview were not checked during the upgrade. |
 | Real Lahore detour | `npm run prepare:lahore -- --verify` passed again. The local replay confirmed 2,325 m → 1,784 m → 2,097 m, Van B's revised order, and avoidance of the closed segment. The source tests confirmed Site C stays completed. |
 | Firebase Hosting and public replay | Configuration is present. An authorized project, deploy identity, and public URL were unavailable. |
 | Gemini-assisted entry | Deferred until the public demo is verified and an integration is approved. |

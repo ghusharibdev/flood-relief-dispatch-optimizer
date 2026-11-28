@@ -1,11 +1,14 @@
 import { LocateFixed, Minus, Plus } from 'lucide-react'
-import { GeoJSONSource, LngLatBounds, Map as LibreMap, Marker, type StyleSpecification } from 'maplibre-gl'
+import { LngLatBounds, Map as LibreMap, Marker, setWorkerUrl, type GeoJSONSource, type StyleSpecification } from 'maplibre-gl'
+import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
 import { useEffect, useRef, useState } from 'react'
 import type { FeatureCollection } from 'geojson'
 import type { RoadNetwork } from '../dispatch/types'
 import type { ScenarioState } from '../scenario/state'
 import { closureMarkerCoordinates, roadFeatures, routeFeatures, vanColors } from './mapData'
 import backdrop from './test-backdrop.json'
+
+setWorkerUrl(workerUrl)
 
 const style: StyleSpecification = {
   version: 8,
