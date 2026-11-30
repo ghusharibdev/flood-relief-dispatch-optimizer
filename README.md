@@ -2,7 +2,9 @@
 
 Relief Dispatch is a single-coordinator tool for assigning relief kits to loaded vans and updating their routes when a road closes. The default demo uses OpenStreetMap roads around **Lakshmi Chowk, Lahore** with simulated deliveries, van loads, and closures. The **Test road network** remains available for the known regression. Both run client-side and save their progress separately.
 
-[Open the live Cloudflare Pages demo](https://flood-relief-dispatch-optimizer.pages.dev/)
+[Open the live demo](https://flood-relief-dispatch-optimizer.pages.dev/) · [View the hackathon slides](https://docs.google.com/presentation/d/1btZNdMudwNY-bbUmYqncnHHPHeR292Y_/edit?slide=id.p1) · [Follow the Lahore walkthrough](#judge-demo-on-the-lahore-network)
+
+In the Lahore demo, generate a plan, complete Site C, close the demo road, and replan. Van B switches from **F → A** to **A → F**. The remaining distance increases from **1,784 m** to **2,097 m** while Site C stays completed. No sign-in is needed.
 
 The Lahore District Disaster Management Plan identifies urban flooding as a district hazard and describes the local bodies' role in supplying relief camps. It also lists a stormwater drainage project through Laxmi Chowk, written as Lakshmi Chowk in this project brief. This is a desk-validated prototype for The Big Build's Sustainability & Resilience track. The seeded workflow verifies the routing and stock logic. Field validation is a later step. [DDMA Lahore District Disaster Management Plan 2022, pp. 14–15, 20, 26–27](https://pdma.punjab.gov.pk/system/files/DDMP%20Lahore.pdf)
 
@@ -11,7 +13,7 @@ The Lahore District Disaster Management Plan identifies urban flooding as a dist
 Use Node.js 26 LTS (26.13.1 or newer in the 26.x line) and npm 12.2.3. The repository pins the tested Node.js version in `.nvmrc`.
 
 ```sh
-npm install
+npm ci
 npm run dev
 ```
 
@@ -29,7 +31,7 @@ npm run preview    # Serve the production build locally
 From this project folder in PowerShell, run:
 
 ```powershell
-npm install
+npm ci
 npm test
 npm run build
 npm run preview -- --host 127.0.0.1 --strictPort
@@ -111,14 +113,14 @@ The supplied OpenStreetMap API snapshot was clipped to `74.3208,31.5641,74.3284,
 ## Project layout
 
 - `src/dispatch/` contains the domain types, shortest paths, exact solver, and solver tests. The routing code has no React or MapLibre dependency.
-- `src/scenario/` contains the synthetic fixture, scenario actions, local persistence, and workflow tests. A Lahore extract can supply the same `RoadNetwork` shape of nodes, physical segments, and directed edges.
+- `src/scenario/` contains the Lahore road bundle, synthetic fixture, scenario actions, local persistence, and workflow tests. Both networks use the same `RoadNetwork` shape of nodes, physical segments, and directed edges.
 - `src/map/` contains MapLibre layers, the bundled synthetic backdrop, and road controls. `src/ui/` and `src/styles/` contain the dashboard and responsive styles.
 
 ## Hosting
 
 The public demo is hosted on Cloudflare Pages. To reproduce the deployment, run `npm ci`, `npm test`, and `npm run build`. Upload the contents of `dist/` to the Cloudflare Pages project, with `index.html` and `assets/` at the root. Run the Lahore judge demo on the published URL in a fresh browser session.
 
-### Firebase Hosting
+### Optional Firebase Hosting
 
 The checked-in `firebase.json` serves Vite's `dist/` directory. After verifying the app and identifying the authorized project, use an authenticated Firebase CLI to publish only Hosting. Open the URL printed by Firebase in a fresh browser session and rerun the judge loop. [Firebase Hosting quickstart](https://firebase.google.com/docs/hosting/quickstart)
 
@@ -130,16 +132,16 @@ npm run build
 firebase deploy --only hosting --project YOUR_PROJECT_ID
 ```
 
-## Verification and submission
+## Verification
 
 The production build and Cloudflare Pages demo were verified on 30 November 2026.
 
-| Check | Result in this workspace |
+| Check | Verified result |
 | --- | --- |
 | Dispatch, persistence, manual assignment, CSV, OSM conversion, map data, and replan summary | All 26 Vitest cases passed. Coverage includes both bundled demos, removal of closed geometry from the revised route, placement and removal of the closure marker, and the signed replan summary. |
 | TypeScript | The project type check passed under TypeScript 7.0.2. |
 | Driver-sheet content | Markup check passed for stop order, kit counts, and source credit. Browser print preview is pending. |
-| Vitest, production build, and preview | Passed with Node.js 26.13.1 LTS and npm 12.2.3 using the standard scripts. The preview returned HTTP 200 for the page, application bundle, and MapLibre worker. |
+| Production build and preview | Passed with Node.js 26.13.1 LTS and npm 12.2.3 using the standard scripts. The preview returned HTTP 200 for the page, application bundle, and MapLibre worker. |
 | Production browser verification | The desktop Lahore flow passed in the production preview. The map, scenario controls, and van panel also rendered in a stacked layout at 414 px in Floorp responsive mode. |
 | Real Lahore detour | `npm run prepare:lahore -- --verify` passed again. The local replay confirmed 2,325 m → 1,784 m → 2,097 m, Van B's revised order, and avoidance of the closed segment. The source tests confirmed Site C stays completed. |
 | Cloudflare Pages and public replay | The live URL returned HTTP 200 over HTTPS. In a fresh browser session, the Lahore map rendered, keyboard road selection worked, and the closure replay changed Van B from F → A to A → F. Site C remained completed and the remaining distance increased from 1,784 m to 2,097 m. |
