@@ -2,6 +2,8 @@
 
 Relief Dispatch is a single-coordinator tool for assigning relief kits to loaded vans and updating their routes when a road closes. The default demo uses OpenStreetMap roads around **Lakshmi Chowk, Lahore** with simulated deliveries, van loads, and closures. The **Test road network** remains available for the known regression. Both run client-side and save their progress separately.
 
+[Open the live Cloudflare Pages demo](https://flood-relief-dispatch-optimizer.pages.dev/)
+
 The Lahore District Disaster Management Plan identifies urban flooding as a district hazard and describes the local bodies' role in supplying relief camps. It also lists a stormwater drainage project through Laxmi Chowk, written as Lakshmi Chowk in this project brief. This is a desk-validated prototype for The Big Build's Sustainability & Resilience track. The seeded workflow verifies the routing and stock logic. Field validation is a later step. [DDMA Lahore District Disaster Management Plan 2022, pp. 14–15, 20, 26–27](https://pdma.punjab.gov.pk/system/files/DDMP%20Lahore.pdf)
 
 ## Run locally
@@ -112,7 +114,11 @@ The supplied OpenStreetMap API snapshot was clipped to `74.3208,31.5641,74.3284,
 - `src/scenario/` contains the synthetic fixture, scenario actions, local persistence, and workflow tests. A Lahore extract can supply the same `RoadNetwork` shape of nodes, physical segments, and directed edges.
 - `src/map/` contains MapLibre layers, the bundled synthetic backdrop, and road controls. `src/ui/` and `src/styles/` contain the dashboard and responsive styles.
 
-## Firebase Hosting
+## Hosting
+
+The public demo is hosted on Cloudflare Pages. To reproduce the deployment, run `npm ci`, `npm test`, and `npm run build`. Upload the contents of `dist/` to the Cloudflare Pages project, with `index.html` and `assets/` at the root. Run the Lahore judge demo on the published URL in a fresh browser session.
+
+### Firebase Hosting
 
 The checked-in `firebase.json` serves Vite's `dist/` directory. After verifying the app and identifying the authorized project, use an authenticated Firebase CLI to publish only Hosting. Open the URL printed by Firebase in a fresh browser session and rerun the judge loop. [Firebase Hosting quickstart](https://firebase.google.com/docs/hosting/quickstart)
 
@@ -126,17 +132,17 @@ firebase deploy --only hosting --project YOUR_PROJECT_ID
 
 ## Verification and submission
 
-Submission verification was retried on 2026-11-28. The results below distinguish checks run directly on the source from checks that require the production preview.
+The production build and Cloudflare Pages demo were verified on 30 November 2026.
 
 | Check | Result in this workspace |
 | --- | --- |
 | Dispatch, persistence, manual assignment, CSV, OSM conversion, map data, and replan summary | All 26 Vitest cases passed. Coverage includes both bundled demos, removal of closed geometry from the revised route, placement and removal of the closure marker, and the signed replan summary. |
 | TypeScript | The project type check passed under TypeScript 7.0.2. |
-| Driver-sheet content | Earlier markup check passed for stop order, kit counts, and source credit. Browser print preview is pending. |
+| Driver-sheet content | Markup check passed for stop order, kit counts, and source credit. Browser print preview is pending. |
 | Vitest, production build, and preview | Passed with Node.js 26.13.1 LTS and npm 12.2.3 using the standard scripts. The preview returned HTTP 200 for the page, application bundle, and MapLibre worker. |
-| Production browser verification | The desktop Lahore flow passed in the production preview. Verified road rendering, keyboard selection and closure, the visible closure marker, and the revised routes. Mobile layout and print preview were not checked during the upgrade. |
+| Production browser verification | The desktop Lahore flow passed in the production preview. The map, scenario controls, and van panel also rendered in a stacked layout at 414 px in Floorp responsive mode. |
 | Real Lahore detour | `npm run prepare:lahore -- --verify` passed again. The local replay confirmed 2,325 m → 1,784 m → 2,097 m, Van B's revised order, and avoidance of the closed segment. The source tests confirmed Site C stays completed. |
-| Firebase Hosting and public replay | Configuration is present. An authorized project, deploy identity, and public URL were unavailable. |
-| Gemini-assisted entry | Deferred until the public demo is verified and an integration is approved. |
+| Cloudflare Pages and public replay | The live URL returned HTTP 200 over HTTPS. In a fresh browser session, the Lahore map rendered, keyboard road selection worked, and the closure replay changed Van B from F → A to A → F. Site C remained completed and the remaining distance increased from 1,784 m to 2,097 m. |
+| Gemini-assisted entry | A future feature that depends on an approved integration. |
 
-The submission still needs browser checks on the real build and a tested public Firebase URL. Request removal and an interactive site picker remain follow-up work.
+Request removal and an interactive site picker remain follow-up work.
